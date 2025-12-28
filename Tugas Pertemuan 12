@@ -1,0 +1,42 @@
+import streamlit as st 
+import pandas as pd 
+st.write(
+    """
+    # My first app
+    Hello World, Ini Project Streamlit Saya [Michael Rafael Nababan & 4232401005]!
+    """
+)
+st.title("Tugas Pertemuan 12")
+
+st.header("Penggunaan streamlit")
+
+st.subheader("Nama user: Michael Rafael Nababan")
+
+st.caption("Data berikut menunjukkan jumlah pengunjung harian")
+
+st.code(
+    """
+import streamlit as st
+st.title("Hello Streamlit")
+    """,
+    language="python"
+)
+
+st.text(
+    "Aplikasi ini dibuat sebagai contoh penerapan Streamlit.\n"
+    "Beberapa komponen yang digunakan antara lain title, header,\n"
+    "subheader, teks, kode, tabel data, dan grafik."
+)
+
+data = {
+    "Hari": ["Senin", "Selasa", "Rabu", "Kamis"],
+    "Jumlah Pengunjung": [120, 150, 130, 160]
+}
+
+df = pd.DataFrame(data)
+
+st.subheader("Tabel Data Pengunjung")
+st.dataframe(df)
+
+st.subheader("Grafik Data Pengunjung")
+st.bar_chart(df.set_index("Hari"))
